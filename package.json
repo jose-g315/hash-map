@@ -19,6 +19,7 @@
 	},
 	"homepage": "https://github.com/jose-g315/hash-map#readme",
 	"devDependencies": {
+		"@babel/preset-env": "^7.29.0",
 		"@biomejs/biome": "2.4.3",
 		"jest": "^30.2.0"
 	},
