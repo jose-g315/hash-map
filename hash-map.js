@@ -27,7 +27,7 @@ export default class HashMap {
 		const index = this._getIndex(key);
 		const bucket = this.buckets[index];
 		// updating
-		for (let entry of bucket) {
+		for (const entry of bucket) {
 			if (entry.key === key) {
 				entry.value = value;
 				return;
@@ -43,18 +43,18 @@ export default class HashMap {
 	}
 	// helper to resize
 	_resize() {
-		let newEntries = this.entries();
+		const newEntries = this.entries();
 		this.capacity *= 2;
 		this.buckets = Array.from({ length: this.capacity }, () => []);
 		this.size = 0;
-		for (let entry of newEntries) {
+		for (const entry of newEntries) {
 			this.set(entry[0], entry[1]);
 		}
 	}
 	get(key) {
 		const index = this._getIndex(key);
 		const bucket = this.buckets[index];
-		for (let entry of bucket) {
+		for (const entry of bucket) {
 			if (entry.key === key) {
 				return entry.value;
 			}
@@ -64,7 +64,7 @@ export default class HashMap {
 	has(key) {
 		const index = this._getIndex(key);
 		const bucket = this.buckets[index];
-		for (let entry of bucket) {
+		for (const entry of bucket) {
 			if (entry.key === key) {
 				return true;
 			}
@@ -91,28 +91,28 @@ export default class HashMap {
 		this.buckets = Array.from({ length: this.capacity }, () => []);
 	}
 	keys() {
-		let keys = [];
-		for (let bucket of this.buckets) {
-			for (let entry of bucket) {
+		const keys = [];
+		for (const bucket of this.buckets) {
+			for (const entry of bucket) {
 				keys.push(entry.key);
 			}
 		}
 		return keys;
 	}
 	values() {
-		let values = [];
-		for (let bucket of this.buckets) {
-			for (let entry of bucket) {
+		const values = [];
+		for (const bucket of this.buckets) {
+			for (const entry of bucket) {
 				values.push(entry.value);
 			}
 		}
 		return values;
 	}
 	entries() {
-		let entries = [];
-		for (let bucket of this.buckets) {
-			for (let entry of bucket) {
-				let singleEntry = [entry.key, entry.value];
+		const entries = [];
+		for (const bucket of this.buckets) {
+			for (const entry of bucket) {
+				const singleEntry = [entry.key, entry.value];
 				entries.push(singleEntry);
 			}
 		}
