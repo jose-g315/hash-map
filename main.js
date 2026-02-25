@@ -31,3 +31,11 @@ console.log('Testing get and it should return null : ', test.get('lion'));
 console.log('Testing has and it should return false  : ', test.has('lion'));
 console.log('Testing length and it should return 13 : ', test.length());
 test.printMap();
+
+// testing keys, values, entries, and clear
+console.log('Testing keys, values, entries, and clear');
+console.log(test.keys());
+console.log(test.values());
+console.log(test.entries());
+test.clear();
+test.printMap();
