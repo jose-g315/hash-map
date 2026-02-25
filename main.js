@@ -15,3 +15,19 @@ test.set('kite', 'pink');
 test.set('lion', 'golden');
 
 test.printMap();
+test.set('moon', 'silver');
+test.printMap();
+
+test.set('appdle', 'red');
+test.set('banaana', 'yellow');
+test.set('carfrot', 'orange');
+test.set('doag', 'brown');
+test.set('eleaphant', 'gray');
+test.set('ffrog', 'green');
+test.set('graape', 'purple');
+test.set('haft', 'black');
+test.set('iace cream', 'white');
+test.set('jackfet', 'blue');
+test.set('kiate', 'pink');
+test.set('liaon', 'golden');
+test.printMap();

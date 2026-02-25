@@ -37,8 +37,19 @@ export default class HashMap {
 		bucket.push({ key, value });
 		this.size++;
 
-		// if (size / this.capacity > this.loadFactor) {
-		// }
+		if (this.size / this.capacity > this.loadFactor) {
+			this._resize();
+		}
+	}
+	// helper to resize
+	_resize() {
+		let newEntries = this.entries();
+		this.capacity *= 2;
+		this.buckets = Array.from({ length: this.capacity }, () => []);
+		this.size = 0;
+		for (let entry of newEntries) {
+			this.set(entry[0], entry[1]);
+		}
 	}
 	get(key) {
 		const index = this._getIndex(key);
@@ -50,9 +61,69 @@ export default class HashMap {
 		}
 		return null;
 	}
+	has(key) {
+		const index = this._getIndex(key);
+		const bucket = this.buckets[index];
+		for (let entry of bucket) {
+			if (entry.key === key) {
+				return true;
+			}
+		}
+		return false;
+	}
+	remove(key) {
+		const index = this._getIndex(key);
+		const bucket = this.buckets[index];
+		for (let i = 0; i < bucket.length; i++) {
+			if (bucket[i].key === key) {
+				bucket.splice(i, 1);
+				this.size--;
+				return true;
+			}
+		}
+		return false;
+	}
+	length() {
+		return this.size;
+	}
+	clear() {
+		this.size = 0;
+		this.buckets = Array.from({ length: this.capacity }, () => []);
+	}
+	keys() {
+		let keys = [];
+		for (let bucket of this.buckets) {
+			for (let entry of bucket) {
+				keys.push(entry.key);
+			}
+		}
+		return keys;
+	}
+	values() {
+		let values = [];
+		for (let bucket of this.buckets) {
+			for (let entry of bucket) {
+				values.push(entry.value);
+			}
+		}
+		return values;
+	}
+	entries() {
+		let entries = [];
+		for (let bucket of this.buckets) {
+			for (let entry of bucket) {
+				let singleEntry = [entry.key, entry.value];
+				entries.push(singleEntry);
+			}
+		}
+		return entries;
+	}
 	printMap() {
 		for (let i = 0; i < this.buckets.length; i++) {
 			console.log(`Bucket${i}: `, this.buckets[i]);
 		}
+		console.log('Current Length:', this.size);
+		console.log('Current Capacity: ', this.capacity);
+		console.log('Load Factor at:', this.size / this.capacity);
 	}
 }
